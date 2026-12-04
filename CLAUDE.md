@@ -25,7 +25,8 @@ become (stages; build a stage only once the user agreed to it).
   `cargo clippy --release`.
 - Run locally: `target/release/matchmaker --new --config FILE` once, then
   `--config FILE` (127.0.0.1:7340). A Voxcade game tries it with
-  `VOXCADE_RELAY=http://127.0.0.1:7340 VOXCADE_RELAY_TOKEN=... VOXCADE_CODES=...`.
+  `VOXCADE_SERVER="http://127.0.0.1:7340#token=...&codes=..."` (the server
+  line the start prints).
 - Releases: raise the workspace version, push a tag `vX.Y.Z` (only when
   the user says so).
 

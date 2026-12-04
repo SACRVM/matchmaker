@@ -55,6 +55,9 @@ for the games (the relay's token, the codes' public key):
   codes: 8886b3d3...
 ```
 
+and the server line, the one thing a game's players need to use this
+matchmaker (below).
+
 The secret key stays in the config file. Keep that file on the server and
 out of every repository. A new key or token means new builds of every
 game that uses it.
@@ -66,7 +69,25 @@ relay = "127.0.0.1:7340"       # where the relay listens, behind the reverse pro
 websocket = "127.0.0.1:7341"   # where the WebSocket door listens, behind it too
 token = "..."                  # the token games show the relay and the WebSocket door
 key = "..."                    # the iroh door's secret key
+public = "https://relay.example.com"  # optional: where games reach the relay, for the server line
 ```
+
+### The server line
+
+Every start prints one line that holds all a game needs:
+
+```
+https://relay.example.com#token=TOKEN&codes=PUBLIC-KEY
+```
+
+The relay's public address (the reverse proxy's), then after `#` the
+relay's token and the codes' public key, the half of `key` the games
+know. With `public` unset the address is `https://YOUR-ADDRESS`, to
+write in by hand. Whoever runs a matchmaker shares this line with the
+people who play over it; a game that takes it (Voxcade: SERVER on the
+NETWORK page, and in a GAME JAM) uses this relay and these codes in
+place of its own. The token is an access gate, not a secret: share the
+line with those who should play over it.
 
 ### Behind a reverse proxy
 
